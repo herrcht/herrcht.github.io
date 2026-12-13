@@ -1,0 +1,52 @@
+# Herrcht — Institutional Website
+
+Static institutional portal for the Herrcht open-source project. Built with semantic HTML, CSS and native JavaScript modules; no build step or third-party dependencies are required.
+
+## Local development
+
+Run a static HTTP server from the project root (ES modules and `fetch` should be tested over HTTP, not `file://`):
+
+```bash
+python3 -m http.server 8000
+```
+
+Open <http://localhost:8000>.
+
+## Releases integration
+
+`js/config.js` contains the public GitHub Releases API endpoints for `herrcht-server` and `herrcht-client`. `js/releases.js` fetches each repository independently, filters out drafts and prereleases, and displays up to three published releases. Empty responses, HTTP errors, rate limits and timeouts are handled without affecting the rest of the page.
+
+The browser makes unauthenticated requests to GitHub's public API. API availability and anonymous rate limits are controlled by GitHub.
+
+## Deployment on GitHub Pages
+
+1. Push the contents of this repository to the `main` branch.
+2. In repository **Settings → Pages**, select **Deploy from a branch**.
+3. Select `main` and `/ (root)` as the publishing source.
+4. Save and wait for the Pages deployment.
+
+The site uses root-relative-to-project paths (`./css`, `./js`, `./assets`) that work at `https://herrcht.github.io/`. No `CNAME`, custom domain, redirect, backend, secrets, or build pipeline is required.
+
+## Project structure
+
+```text
+.
+├── assets/
+│   ├── favicon.svg
+│   └── mark.svg
+├── css/
+│   └── styles.css
+├── js/
+│   ├── config.js
+│   ├── main.js
+│   └── releases.js
+├── index.html
+└── README.md
+```
+
+## Content maintenance
+
+- Update repository links and factual descriptions in `index.html` after checking the source repositories.
+- Add central documentation links only after `herrcht-docs` is published.
+- Keep the current web client URL separate from any planned future migration.
+- Release versions are not hardcoded in the HTML; they are loaded from GitHub at runtime.
