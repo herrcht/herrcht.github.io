@@ -25,7 +25,7 @@ The browser makes unauthenticated requests to GitHub's public API. API availabil
 3. Select `main` and `/ (root)` as the publishing source.
 4. Save and wait for the Pages deployment.
 
-The site uses root-relative-to-project paths (`./css`, `./js`, `./assets`) that work at `https://herrcht.github.io/`. No `CNAME`, custom domain, redirect, backend, secrets, or build pipeline is required.
+The institutional site is published at <https://herrcht.fgd-sys.site/>. Its visible game access buttons point to the separate web client at <http://herrcht-client.fgd-sys.site/>. The site uses root-relative-to-project paths (`./css`, `./js`, `./assets`). GitHub Pages serves the custom domain configured in `CNAME`; no redirect, backend, secrets, or build pipeline is required.
 
 ## Project structure
 
@@ -48,5 +48,5 @@ The site uses root-relative-to-project paths (`./css`, `./js`, `./assets`) that 
 
 - Update repository links and factual descriptions in `index.html` after checking the source repositories.
 - Add central documentation links only after `herrcht-docs` is published.
-- Keep the current web client URL separate from any planned future migration.
+- Keep the institutional site URL (`https://herrcht.fgd-sys.site/`) separate from the web client URL (`http://herrcht-client.fgd-sys.site/`). Buttons intended to open or play the game must use the client URL.
 - Release versions are not hardcoded in the HTML; they are loaded from GitHub at runtime.
