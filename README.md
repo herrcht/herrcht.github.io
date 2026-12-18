@@ -1,4 +1,4 @@
-# Herrcht — Institutional Website
+# Herrcht — Website
 
 Static institutional portal for the Herrcht open-source project. Built with semantic HTML, CSS and native JavaScript modules; no build step or third-party dependencies are required.
 
