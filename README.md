@@ -1,6 +1,6 @@
 # Herrcht — Website
 
-Static institutional portal for the Herrcht open-source project. Built with semantic HTML, CSS and native JavaScript modules; no build step or third-party dependencies are required.
+Static portal for the Herrcht open-source project. Built with semantic HTML, CSS and native JavaScript modules; no build step or third-party dependencies are required.
 
 ## Local development
 
@@ -25,7 +25,7 @@ The browser makes unauthenticated requests to GitHub's public API. API availabil
 3. Select `main` and `/ (root)` as the publishing source.
 4. Save and wait for the Pages deployment.
 
-The institutional site is published at <https://herrcht.fgd-sys.site/>. Its visible game access buttons point to the separate web client at <http://herrcht-client.fgd-sys.site/>. The site uses root-relative-to-project paths (`./css`, `./js`, `./assets`). GitHub Pages serves the custom domain configured in `CNAME`; no redirect, backend, secrets, or build pipeline is required.
+The site is published at <https://herrcht.fgd-sys.site/>. Its visible game access buttons point to the separate web client at <http://herrcht-client.fgd-sys.site/>. The site uses root-relative-to-project paths (`./css`, `./js`, `./assets`). GitHub Pages serves the custom domain configured in `CNAME`; no redirect, backend, secrets, or build pipeline is required.
 
 ## Project structure
 
