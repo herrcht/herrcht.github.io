@@ -1,309 +1,38 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b111b">
-  <meta name="description" content="Site do projeto Herrcht, um jogo open source, multiplayer e autohospedado de estratégia e gerenciamento de civilizações. Explore o projeto, seus componentes, código-fonte e releases.">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Herrcht">
-  <meta property="og:title" content="Herrcht — estratégia e gerenciamento de civilizações">
-  <meta property="og:description" content="Site do projeto open source Herrcht. Código-fonte, ecossistema, releases e documentação. Acesse o cliente web para jogar.">
-  <meta property="og:url" content="https://herrcht.fgd-sys.site/">
-  <meta name="twitter:card" content="summary">
-  <title>Herrcht — estratégia e gerenciamento de civilizações</title>
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="Herrcht is an open-source, multiplayer, self-hosted civilization strategy and management game.">
+  <link rel="canonical" href="https://herrcht.fgd-sys.site/">
+  <link rel="alternate" hreflang="en" href="https://herrcht.fgd-sys.site/en.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://herrcht.fgd-sys.site/pt.html">
+  <link rel="alternate" hreflang="x-default" href="https://herrcht.fgd-sys.site/en.html">
+  <meta http-equiv="refresh" content="3;url=./en.html">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
-  <link rel="stylesheet" href="./css/styles.css">
-  <script type="module" src="./js/main.js"></script>
+  <title>Herrcht — Redirecting</title>
+  <script>
+    (function () {
+      var prefs = Array.isArray(navigator.languages) && navigator.languages.length
+        ? navigator.languages
+        : [navigator.language || "en"];
+      var isPt = prefs.some(function (lang) {
+        return String(lang).toLowerCase().startsWith("pt");
+      });
+      var target = isPt ? "./pt.html" : "./en.html";
+      if (window.location.pathname.endsWith("/pt.html") || window.location.pathname.endsWith("/en.html")) {
+        return;
+      }
+      window.location.replace(target + window.location.search + window.location.hash);
+    })();
+  </script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Pular para o conteúdo</a>
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Herrcht — início">
-        <img src="./assets/mark.svg" width="36" height="36" alt="">
-        <span>herrcht<span class="brand-period">.</span></span>
-      </a>
-
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir navegação">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <nav class="primary-nav" id="primary-nav" aria-label="Navegação principal">
-        <a href="#overview">Projeto</a>
-        <a href="#ecosystem">Ecossistema</a>
-        <a href="#releases">Releases</a>
-        <a href="#documentation">Documentação</a>
-        <a href="#contributing">Contribuir</a>
-      </nav>
-
-      <div class="header-actions">
-        <a class="button button-quiet" href="https://github.com/herrcht" target="_blank" rel="noopener noreferrer">
-          GitHub <span aria-hidden="true">↗</span>
-        </a>
-        <a class="button button-primary" href="http://herrcht-client.fgd-sys.site/" target="_blank" rel="noopener noreferrer">
-          Acessar jogo <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <main id="main">
-    <!-- Hero -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="status-dot"></span> Site institucional · Projeto open source</p>
-          <h1 id="hero-title">Construa. Administre.<br><span>Expanda sua civilização.</span></h1>
-          <p class="hero-description">
-            Herrcht é um jogo multiplayer de estratégia e gerenciamento de civilizações, com código aberto e possibilidade de hospedar instâncias independentes.
-          </p>
-          <div class="hero-actions">
-            <a class="button button-primary button-large" href="http://herrcht-client.fgd-sys.site/" target="_blank" rel="noopener noreferrer">
-              Acessar o jogo <span aria-hidden="true">↗</span>
-            </a>
-            <a class="button button-outline button-large" href="https://github.com/herrcht" target="_blank" rel="noopener noreferrer">
-              Explorar código-fonte <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-          <p class="hero-note">Estratégia · Multiplayer · Autohospedado</p>
-        </div>
-
-        <div class="hero-visual" aria-hidden="true">
-          <div class="orbit orbit-one"></div>
-          <div class="orbit orbit-two"></div>
-          <div class="orbit orbit-three"></div>
-          <div class="planet planet-main"></div>
-          <div class="planet planet-small"></div>
-          <div class="planet planet-tiny"></div>
-          <div class="visual-label label-top">HERRCHT / SYSTEM</div>
-          <div class="visual-label label-bottom">OPEN SOURCE PROJECT <span>●</span></div>
-          <div class="visual-cross cross-one">+</div>
-          <div class="visual-cross cross-two">+</div>
-        </div>
-      </div>
-
-      <div class="container hero-meta">
-        <span>01 / PROJETO</span>
-        <span>Uma visão geral do ecossistema</span>
-      </div>
-    </section>
-
-    <!-- 01. Overview -->
-    <section class="section overview-section" id="overview" aria-labelledby="overview-title">
-      <div class="container section-grid">
-        <div class="section-heading">
-          <p class="eyebrow">01 — Overview</p>
-          <h2 id="overview-title">Sobre o projeto</h2>
-        </div>
-
-        <div class="overview-content">
-          <p class="lead">Um jogo de estratégia multiplayer focado na administração e evolução de civilizações.</p>
-          <p>
-            O projeto é desenvolvido em repositórios independentes. O servidor concentra as regras e a lógica da instância; o cliente oferece a interface de jogo. O código-fonte está disponível publicamente na organização Herrcht.
-          </p>
-          <a class="text-link" href="https://github.com/herrcht" target="_blank" rel="noopener noreferrer">
-            Ver organização no GitHub <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 02. Ecossistema -->
-    <section class="section ecosystem-section" id="ecosystem" aria-labelledby="ecosystem-title">
-      <div class="container">
-        <div class="section-topline">
-          <div>
-            <p class="eyebrow">02 — Componentes</p>
-            <h2 id="ecosystem-title">Ecossistema</h2>
-          </div>
-          <p class="section-aside">Repositórios independentes que compõem e apoiam o projeto.</p>
-        </div>
-
-        <div class="component-list">
-          <article class="component-row">
-            <div class="component-index">01</div>
-            <div class="component-main">
-              <h3>Server</h3>
-              <p>Backend Java / Spring Boot. Executa as regras do jogo e permite operar instâncias autohospedadas com PostgreSQL.</p>
-            </div>
-            <div class="component-links">
-              <a href="https://github.com/herrcht/herrcht-server" target="_blank" rel="noopener noreferrer">Repositório ↗</a>
-              <a href="https://github.com/herrcht/herrcht-server/wiki" target="_blank" rel="noopener noreferrer">Wiki ↗</a>
-              <a href="https://github.com/herrcht/herrcht-server/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contribuição ↗</a>
-            </div>
-          </article>
-
-          <article class="component-row">
-            <div class="component-index">02</div>
-            <div class="component-main">
-              <h3>Client</h3>
-              <p>Aplicação Flutter / Dart para acessar o jogo pela Web e por plataformas desktop e mobile.</p>
-            </div>
-            <div class="component-links">
-              <a href="https://github.com/herrcht/herrcht-client" target="_blank" rel="noopener noreferrer">Repositório ↗</a>
-              <a href="https://github.com/herrcht/herrcht-client/wiki" target="_blank" rel="noopener noreferrer">Wiki ↗</a>
-            </div>
-          </article>
-
-          <article class="component-row">
-            <div class="component-index">03</div>
-            <div class="component-main">
-              <h3>Metaserver</h3>
-              <p>Diretório público, versionado em Git, para descoberta de instâncias comunitárias do Herrcht Server pelo cliente.</p>
-            </div>
-            <div class="component-links">
-              <a href="https://github.com/herrcht/herrcht-metaserver" target="_blank" rel="noopener noreferrer">Repositório ↗</a>
-              <a href="https://github.com/herrcht/herrcht-metaserver#-português" target="_blank" rel="noopener noreferrer">Instruções ↗</a>
-            </div>
-          </article>
-
-          <article class="component-row">
-            <div class="component-index">04</div>
-            <div class="component-main">
-              <h3>Herrcht Mail SDK</h3>
-              <p>SPI leve em Java 25, sem dependências externas, para criar plugins personalizados de entrega de e-mail para o Herrcht Server.</p>
-            </div>
-            <div class="component-links">
-              <a href="https://github.com/herrcht/herrcht-mail-sdk" target="_blank" rel="noopener noreferrer">Repositório ↗</a>
-              <a href="https://github.com/herrcht/herrcht-mail-sdk#readme" target="_blank" rel="noopener noreferrer">Instruções ↗</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03. Releases -->
-    <section class="section releases-section" id="releases" aria-labelledby="releases-title">
-      <div class="container">
-        <div class="section-topline">
-          <div>
-            <p class="eyebrow">03 — Distribuição</p>
-            <h2 id="releases-title">Releases</h2>
-          </div>
-          <p class="section-aside">Versões publicadas diretamente nos repositórios oficiais.</p>
-        </div>
-
-        <div class="release-columns">
-          <section class="release-group" aria-labelledby="server-releases-title">
-            <div class="release-group-heading">
-              <h3 id="server-releases-title">Server</h3>
-              <a href="https://github.com/herrcht/herrcht-server/releases" target="_blank" rel="noopener noreferrer">Todas as versões ↗</a>
-            </div>
-            <div class="release-list" data-releases="server" aria-live="polite">
-              <p class="release-state">Carregando releases…</p>
-            </div>
-          </section>
-
-          <section class="release-group" aria-labelledby="client-releases-title">
-            <div class="release-group-heading">
-              <h3 id="client-releases-title">Client</h3>
-              <a href="https://github.com/herrcht/herrcht-client/releases" target="_blank" rel="noopener noreferrer">Todas as versões ↗</a>
-            </div>
-            <div class="release-list" data-releases="client" aria-live="polite">
-              <p class="release-state">Carregando releases…</p>
-            </div>
-          </section>
-        </div>
-
-        <p class="api-note">
-          Dados obtidos da API pública do GitHub. Apenas releases publicadas são exibidas; tags sem release não aparecem aqui.
-        </p>
-      </div>
-    </section>
-
-    <!-- 04. Documentação -->
-    <section class="section documentation-section" id="documentation" aria-labelledby="documentation-title">
-      <div class="container section-grid">
-        <div class="section-heading">
-          <p class="eyebrow">04 — Referência</p>
-          <h2 id="documentation-title">Documentação</h2>
-        </div>
-
-        <div class="documentation-content">
-          <p class="lead">A documentação está distribuída nos repositórios e wikis disponíveis.</p>
-          <div class="doc-links">
-            <a href="https://github.com/herrcht/herrcht-server/wiki" target="_blank" rel="noopener noreferrer">
-              <span>
-                <strong>Server Wiki</strong>
-                <small>Configuração, implantação e operação do servidor.</small>
-              </span>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a href="https://github.com/herrcht/herrcht-client/wiki" target="_blank" rel="noopener noreferrer">
-              <span>
-                <strong>Client Wiki</strong>
-                <small>Guias do cliente e referências sobre o jogo.</small>
-              </span>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a href="https://github.com/herrcht/herrcht-metaserver#-português" target="_blank" rel="noopener noreferrer">
-              <span>
-                <strong>Metaserver README</strong>
-                <small>Formato e processo para submissão de servidores.</small>
-              </span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-          <p class="muted-note">
-            Um repositório central de documentação poderá ser integrado quando <code>herrcht-docs</code> estiver disponível.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05. Contribuir -->
-    <section class="section contributing-section" id="contributing" aria-labelledby="contributing-title">
-      <div class="container section-grid">
-        <div class="section-heading">
-          <p class="eyebrow">05 — Comunidade</p>
-          <h2 id="contributing-title">Contribuir</h2>
-        </div>
-
-        <div class="contributing-content">
-          <p class="lead">O desenvolvimento é público. Acompanhe os repositórios e participe pelos canais disponíveis.</p>
-          <div class="contribution-actions">
-            <a class="button button-outline" href="https://github.com/herrcht" target="_blank" rel="noopener noreferrer">
-              Explorar repositórios ↗
-            </a>
-            <a class="button button-outline" href="https://github.com/herrcht/herrcht-server/issues" target="_blank" rel="noopener noreferrer">
-              Reportar problema ↗
-            </a>
-            <a class="button button-outline" href="https://github.com/herrcht/herrcht-server/discussions" target="_blank" rel="noopener noreferrer">
-              Discussões do Server ↗
-            </a>
-          </div>
-          <p class="muted-note">
-            Consulte o arquivo CONTRIBUTING de cada repositório quando existir. No momento, as instruções específicas estão disponíveis no Server.
-          </p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-main">
-      <a class="brand footer-brand" href="#top">
-        <img src="./assets/mark.svg" width="30" height="30" alt="">
-        <span>herrcht<span class="brand-period">.</span></span>
-      </a>
-      <p>Projeto open source de estratégia multiplayer.</p>
-      <div class="footer-links">
-        <a href="https://github.com/herrcht" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a href="https://github.com/herrcht/herrcht-server" target="_blank" rel="noopener noreferrer">Server</a>
-        <a href="https://github.com/herrcht/herrcht-client" target="_blank" rel="noopener noreferrer">Client</a>
-        <a href="https://github.com/herrcht/herrcht-metaserver" target="_blank" rel="noopener noreferrer">Metaserver</a>
-      </div>
-    </div>
-
-    <div class="container footer-bottom">
-      <span>© <span id="current-year">2026</span> Herrcht</span>
-      <a href="https://github.com/herrcht/herrcht.github.io/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GNU AGPL-3.0</a>
-      <span>Feito para a comunidade open source.</span>
-    </div>
-  </footer>
+<body style="background:#0b111b;color:#e6edf5;font-family:system-ui,-apple-system,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px;text-align:center;">
+  <noscript>
+    <p>Redirecting to <a href="./en.html" style="color:#8ce8df;">English</a> · <a href="./pt.html" style="color:#8ce8df;">Português</a>.</p>
+  </noscript>
+  <p>Loading Herrcht… <a href="./en.html" style="color:#8ce8df;">English</a> · <a href="./pt.html" style="color:#8ce8df;">Português</a></p>
 </body>
 </html>
